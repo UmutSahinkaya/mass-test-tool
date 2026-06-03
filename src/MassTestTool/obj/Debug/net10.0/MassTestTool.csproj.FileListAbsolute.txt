@@ -88,3 +88,6 @@ C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\refint\MassTestTool.dl
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\MassTestTool.pdb
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\MassTestTool.genruntimeconfig.cache
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\ref\MassTestTool.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll

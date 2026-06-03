@@ -63,6 +63,10 @@
               "target": "Package",
               "version": "[10.0.5, )",
               "autoReferenced": true
+            },
+            "Microsoft.AspNetCore.SignalR.Client": {
+              "target": "Package",
+              "version": "[10.0.8, )"
             }
           },
           "imports": [

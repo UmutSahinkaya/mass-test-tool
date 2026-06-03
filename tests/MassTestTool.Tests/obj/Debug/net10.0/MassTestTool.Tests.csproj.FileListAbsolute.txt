@@ -117,3 +117,17 @@ C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\obj\Debug\net10.0\refint\MassTes
 C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\obj\Debug\net10.0\MassTestTool.Tests.pdb
 C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\obj\Debug\net10.0\MassTestTool.Tests.genruntimeconfig.cache
 C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\obj\Debug\net10.0\ref\MassTestTool.Tests.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Connections.Abstractions.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Common.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Common.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Protocols.Json.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.Features.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.Logging.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.Options.dll
+C:\UMUT\mass-test-tool\tests\MassTestTool.Tests\bin\Debug\net10.0\Microsoft.Extensions.Primitives.dll

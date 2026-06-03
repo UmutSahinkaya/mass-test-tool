@@ -1,0 +1,34 @@
+@using MassTestTool.Services
+
+<div class="mqtt-feed">
+    <h5 class="panel-title">MQTT Messages</h5>
+    <div class="message-list">
+        @foreach (var msg in Messages)
+        {
+            <div class="message-row @(msg.Direction == "in" ? "inbound" : "outbound")">
+                <span class="direction">@(msg.Direction == "in" ? "◀" : "▶")</span>
+                <span class="topic">@msg.Topic</span>
+                <span class="time">@msg.Timestamp.ToString("HH:mm:ss")</span>
+                <pre class="payload">@FormatPayload(msg.Payload)</pre>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public List<MqttLogEntry> Messages { get; set; } = new();
+
+    private static string FormatPayload(string payload)
+    {
+        try
+        {
+            var doc = System.Text.Json.JsonDocument.Parse(payload);
+            return System.Text.Json.JsonSerializer.Serialize(doc, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+        }
+        catch
+        {
+            return payload;
+        }
+    }
+}

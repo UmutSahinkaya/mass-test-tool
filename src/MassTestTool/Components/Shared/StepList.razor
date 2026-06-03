@@ -1,0 +1,33 @@
+@using MassTestTool.Components.Shared
+
+<div class="step-list">
+    <h5 class="panel-title">Steps</h5>
+    @if (Steps.Count == 0)
+    {
+        <p class="text-muted">Select a scenario and device to begin.</p>
+    }
+    else
+    {
+        @foreach (var step in Steps)
+        {
+            <div class="step-row @(step.Status == "running" ? "step-active" : "")">
+                <span class="step-icon">@IconFor(step.Status)</span>
+                <span class="step-order">@step.Order.</span>
+                <span class="step-desc">@step.Description</span>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<StepDisplay> Steps { get; set; } = new();
+
+    private static string IconFor(string status) => status switch
+    {
+        "passed" => "✅",
+        "failed" => "❌",
+        "running" => "⏳",
+        _ => "⬜"
+    };
+}

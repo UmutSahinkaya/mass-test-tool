@@ -1,0 +1,18 @@
+@inherits LayoutComponentBase
+
+<div class="test-runner-layout">
+    <header class="app-header">
+        <span class="logo">🧪 MASS Test Tool</span>
+        <span class="connection-status @(IsConnected ? "connected" : "disconnected")">
+            MQTT: @(IsConnected ? "● connected" : "○ disconnected")
+        </span>
+    </header>
+    <main class="main-content">
+        @Body
+    </main>
+</div>
+
+@code {
+    [Parameter]
+    public bool IsConnected { get; set; }
+}

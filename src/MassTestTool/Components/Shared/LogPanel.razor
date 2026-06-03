@@ -1,0 +1,29 @@
+@using MassTestTool.Components.Shared
+
+<div class="log-panel">
+    <h5 class="panel-title">Log</h5>
+    <div class="log-entries">
+        @foreach (var log in LogEntries)
+        {
+            <div class="log-row @(log.Level == "error" ? "log-error" : "")">
+                <span class="log-time">[@log.Timestamp.ToString("HH:mm:ss")]</span>
+                <span class="log-icon">@IconFor(log.Level)</span>
+                <span class="log-text">@log.Message</span>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public List<LogEntry> LogEntries { get; set; } = new();
+
+    private static string IconFor(string level) => level switch
+    {
+        "success" => "✅",
+        "error" => "❌",
+        "running" => "⏳",
+        "pending" => "⬜",
+        _ => "ℹ️"
+    };
+}
