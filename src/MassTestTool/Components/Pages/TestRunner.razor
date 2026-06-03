@@ -1,0 +1,84 @@
+@page "/"
+@layout MassTestTool.Components.Layout.TestRunnerLayout
+@using MassTestTool.Services
+@using MassTestTool.Components.Shared
+@using Microsoft.AspNetCore.SignalR.Client
+@inject NavigationManager Navigation
+@implements IAsyncDisposable
+
+<PageTitle>MASS Test Tool</PageTitle>
+
+<div class="control-bar">
+    <label>Device:</label>
+    <input @bind="deviceFlag" placeholder="MKL" maxlength="3" style="width:60px" />
+    <input @bind="deviceSerial" placeholder="MODEM00000001" maxlength="15" style="width:160px" />
+
+    <label>Scenario:</label>
+    <select @bind="selectedScenario" disabled>
+        <option value="">— select —</option>
+    </select>
+
+    <button disabled>▶ Run</button>
+    <label><input type="checkbox" disabled /> Single step</label>
+
+    <span style="margin-left:auto" class="@(isConnected ? "connected" : "disconnected")">
+        MQTT: @(isConnected ? "●" : "○")
+    </span>
+</div>
+
+<div class="main-content">
+    <StepList Steps="steps" />
+    <MqttFeed Messages="mqttMessages" />
+    <LogPanel LogEntries="logEntries" />
+</div>
+
+@code {
+    private string deviceFlag = "MKL";
+    private string deviceSerial = "";
+    private string selectedScenario = "";
+    private bool isConnected;
+
+    private List<MqttLogEntry> mqttMessages = new();
+    private List<LogEntry> logEntries = new();
+    private List<StepDisplay> steps = new();
+
+    private HubConnection? hubConnection;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Build SignalR connection to our TestHub
+        hubConnection = new HubConnectionBuilder()
+            .WithUrl(Navigation.ToAbsoluteUri("/testhub"))
+            .Build();
+
+        hubConnection.On<MqttLogEntry>("MqttMessage", entry =>
+        {
+            mqttMessages.Insert(0, entry);
+            if (mqttMessages.Count > 200)
+                mqttMessages.RemoveAt(mqttMessages.Count - 1);
+            InvokeAsync(StateHasChanged);
+        });
+
+        hubConnection.On<LogEntry>("LogEntry", entry =>
+        {
+            logEntries.Insert(0, entry);
+            if (logEntries.Count > 200)
+                logEntries.RemoveAt(logEntries.Count - 1);
+            InvokeAsync(StateHasChanged);
+        });
+
+        hubConnection.On<bool>("ConnectionChanged", connected =>
+        {
+            isConnected = connected;
+            InvokeAsync(StateHasChanged);
+        });
+
+        await hubConnection.StartAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (hubConnection is not null)
+            await hubConnection.DisposeAsync();
+    }
+}

@@ -21,6 +21,8 @@ builder.Services.AddSingleton(sp =>
 });
 builder.Services.AddSignalR();
 
+builder.Services.AddHostedService<MqttBackgroundService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

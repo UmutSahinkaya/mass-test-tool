@@ -1,0 +1,129 @@
+.test-runner-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1.5rem;
+    background: #16213e;
+    border-bottom: 1px solid #0f3460;
+}
+
+.app-header .logo { font-size: 1.2rem; font-weight: 700; }
+.connected { color: #4ade80; }
+.disconnected { color: #f87171; }
+
+.main-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 1fr 200px;
+    gap: 1px;
+    flex: 1;
+    overflow: hidden;
+    background: #0f3460;
+}
+
+.step-list {
+    grid-row: 1 / 3;
+    background: #16213e;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.mqtt-feed {
+    background: #1a1a2e;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.log-panel {
+    background: #16213e;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.panel-title {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+}
+
+.step-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; font-size: 0.9rem; }
+.step-row.step-active { background: rgba(59, 130, 246, 0.15); border-radius: 4px; padding: 0.4rem 0.4rem; }
+.step-icon { width: 20px; text-align: center; }
+
+.message-row { padding: 0.5rem; margin-bottom: 0.5rem; border-radius: 4px; font-size: 0.8rem; }
+.message-row.inbound { background: rgba(74, 222, 128, 0.08); border-left: 3px solid #4ade80; }
+.message-row.outbound { background: rgba(96, 165, 250, 0.08); border-left: 3px solid #60a5fa; }
+
+.message-row .direction { font-weight: bold; margin-right: 0.5rem; }
+.message-row .topic { color: #94a3b8; margin-right: 0.5rem; }
+.message-row .time { color: #64748b; font-size: 0.75rem; }
+
+.message-row pre.payload {
+    margin: 0.25rem 0 0 0;
+    white-space: pre-wrap;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.log-entries { font-size: 0.8rem; }
+.log-row { display: flex; gap: 0.5rem; padding: 0.15rem 0; }
+.log-row.log-error { color: #f87171; }
+.log-time { color: #64748b; font-family: monospace; white-space: nowrap; }
+
+.control-bar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #0f3460;
+}
+
+.control-bar input, .control-bar select {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border: 1px solid #334155;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.control-bar button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.control-bar button:hover { background: #2563eb; }
+.control-bar button:disabled { background: #475569; cursor: not-allowed; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a1a2e; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+/* Step list items */
+.step-row { border-bottom: 1px solid rgba(15, 52, 96, 0.3); }
+.step-desc { flex: 1; }
+
+/* Message list auto-scroll */
+.message-list { display: flex; flex-direction: column; }
+
+.text-muted { color: #64748b; font-size: 0.85rem; }

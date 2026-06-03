@@ -91,3 +91,4 @@ C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\ref\MassTestTool.dll
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\il0czcooi6-{0}-etfcwwcc4l-etfcwwcc4l.gz
