@@ -1,9 +1,15 @@
 @page "/"
 @layout MassTestTool.Components.Layout.TestRunnerLayout
 @using MassTestTool.Services
+@using MassTestTool.Services.Models
 @using MassTestTool.Components.Shared
+@using MassTestTool.Hubs
+@using Microsoft.AspNetCore.SignalR
 @using Microsoft.AspNetCore.SignalR.Client
 @inject NavigationManager Navigation
+@inject TestRunnerService Runner
+@inject ScenarioService Scenarios
+@inject IHubContext<TestHub> HubContext
 @implements IAsyncDisposable
 
 <PageTitle>MASS Test Tool</PageTitle>
@@ -14,11 +20,15 @@
     <input @bind="deviceSerial" placeholder="MODEM00000001" maxlength="15" style="width:160px" />
 
     <label>Scenario:</label>
-    <select @bind="selectedScenario" disabled>
+    <select @bind="selectedScenario">
         <option value="">— select —</option>
+        <option value="scenario-01">scenario-01</option>
     </select>
 
-    <button disabled>▶ Run</button>
+    <button @onclick="RunScenario"
+            disabled="@(isRunning || string.IsNullOrWhiteSpace(selectedScenario))">
+        ▶ Run
+    </button>
     <label><input type="checkbox" disabled /> Single step</label>
 
     <span style="margin-left:auto" class="@(isConnected ? "connected" : "disconnected")">
@@ -37,6 +47,7 @@
     private string deviceSerial = "";
     private string selectedScenario = "";
     private bool isConnected;
+    private bool isRunning;
 
     private List<MqttLogEntry> mqttMessages = new();
     private List<LogEntry> logEntries = new();
@@ -46,7 +57,6 @@
 
     protected override async Task OnInitializedAsync()
     {
-        // Build SignalR connection to our TestHub
         hubConnection = new HubConnectionBuilder()
             .WithUrl(Navigation.ToAbsoluteUri("/testhub"))
             .Build();
@@ -54,16 +64,14 @@
         hubConnection.On<MqttLogEntry>("MqttMessage", entry =>
         {
             mqttMessages.Insert(0, entry);
-            if (mqttMessages.Count > 200)
-                mqttMessages.RemoveAt(mqttMessages.Count - 1);
+            if (mqttMessages.Count > 200) mqttMessages.RemoveAt(mqttMessages.Count - 1);
             InvokeAsync(StateHasChanged);
         });
 
         hubConnection.On<LogEntry>("LogEntry", entry =>
         {
             logEntries.Insert(0, entry);
-            if (logEntries.Count > 200)
-                logEntries.RemoveAt(logEntries.Count - 1);
+            if (logEntries.Count > 200) logEntries.RemoveAt(logEntries.Count - 1);
             InvokeAsync(StateHasChanged);
         });
 
@@ -73,7 +81,62 @@
             InvokeAsync(StateHasChanged);
         });
 
+        hubConnection.On<StepProgress>("OnStepStarted", progress =>
+        {
+            var existing = steps.FirstOrDefault(s => s.Order == progress.Order);
+            if (existing is not null) existing.Status = "running";
+            InvokeAsync(StateHasChanged);
+        });
+
+        hubConnection.On<StepProgress>("OnStepCompleted", progress =>
+        {
+            var existing = steps.FirstOrDefault(s => s.Order == progress.Order);
+            if (existing is not null)
+            {
+                existing.Status = progress.Status;
+                existing.Error = progress.Error;
+            }
+            InvokeAsync(StateHasChanged);
+        });
+
         await hubConnection.StartAsync();
+    }
+
+    private async Task RunScenario()
+    {
+        if (string.IsNullOrWhiteSpace(selectedScenario)) return;
+
+        isRunning = true;
+        StateHasChanged();
+        try
+        {
+            var scenario = await Scenarios.LoadAsync(selectedScenario);
+            steps = scenario.Steps.Select(s => new StepDisplay
+            {
+                Order = s.Order,
+                Description = s.Description,
+                Status = "pending"
+            }).ToList();
+            StateHasChanged();
+
+            await Runner.RunAsync(scenario, deviceFlag, deviceSerial,
+                new RunOptions { HubContext = HubContext });
+        }
+        finally
+        {
+            isRunning = false;
+            StateHasChanged();
+        }
+    }
+
+    public class StepProgress
+    {
+        public int Order { get; set; }
+        public string Description { get; set; } = "";
+        public string Status { get; set; } = "";
+        public string? Error { get; set; }
+        public string? ReceivedTopic { get; set; }
+        public string? ReceivedPayload { get; set; }
     }
 
     public async ValueTask DisposeAsync()

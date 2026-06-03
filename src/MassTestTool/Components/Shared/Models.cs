@@ -16,4 +16,5 @@ public sealed class StepDisplay
     public int Order { get; set; }
     public string Description { get; set; } = "";
     public string Status { get; set; } = "pending";
+    public string? Error { get; set; }
 }
