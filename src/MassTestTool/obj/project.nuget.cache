@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "xB9m1KWDOKs=",
+  "success": true,
+  "projectFilePath": "C:\\UMUT\\mass-test-tool\\src\\MassTestTool\\MassTestTool.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Umut\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.5\\microsoft.aspnetcore.app.internal.assets.10.0.5.nupkg.sha512",
+    "C:\\Users\\Umut\\.nuget\\packages\\mqttnet\\4.3.7.1207\\mqttnet.4.3.7.1207.nupkg.sha512"
+  ],
+  "logs": []
+}
