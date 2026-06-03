@@ -21,6 +21,14 @@ builder.Services.AddSingleton(sp =>
 });
 builder.Services.AddSignalR();
 
+builder.Services.AddSingleton<ScenarioService>();
+builder.Services.AddSingleton<TestRunnerService>(sp =>
+{
+    var mqtt = sp.GetRequiredService<MqttConnectionService>();
+    var log = sp.GetRequiredService<MqttLogService>();
+    return new TestRunnerService(mqtt, log);
+});
+
 builder.Services.AddHostedService<MqttBackgroundService>();
 
 var app = builder.Build();

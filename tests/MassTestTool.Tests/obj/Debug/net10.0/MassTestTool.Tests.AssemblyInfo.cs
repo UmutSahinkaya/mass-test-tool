@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MassTestTool.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bdcc2bd928e222835b6e7021cb875629b011e1c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18eeded0d573f769a23b38df4cdccc82f9c50048")]
 [assembly: System.Reflection.AssemblyProductAttribute("MassTestTool.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MassTestTool.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
