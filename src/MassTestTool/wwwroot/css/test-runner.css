@@ -57,9 +57,10 @@
     color: #94a3b8;
 }
 
-.step-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; font-size: 0.9rem; }
+.step-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(15, 52, 96, 0.3); }
 .step-row.step-active { background: rgba(59, 130, 246, 0.15); border-radius: 4px; padding: 0.4rem 0.4rem; }
 .step-icon { width: 20px; text-align: center; }
+.step-desc { flex: 1; }
 
 .message-row { padding: 0.5rem; margin-bottom: 0.5rem; border-radius: 4px; font-size: 0.8rem; }
 .message-row.inbound { background: rgba(74, 222, 128, 0.08); border-left: 3px solid #4ade80; }
@@ -118,10 +119,6 @@
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #1a1a2e; }
 ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
-
-/* Step list items */
-.step-row { border-bottom: 1px solid rgba(15, 52, 96, 0.3); }
-.step-desc { flex: 1; }
 
 /* Message list auto-scroll */
 .message-list { display: flex; flex-direction: column; }

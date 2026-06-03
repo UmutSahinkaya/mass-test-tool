@@ -1,0 +1,18 @@
+version: "3.8"
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+
+  mass-test-tool:
+    build: .
+    ports:
+      - "5270:8080"
+    environment:
+      - Mqtt__Host=mosquitto
+      - Mqtt__Port=1883
+    depends_on:
+      - mosquitto
