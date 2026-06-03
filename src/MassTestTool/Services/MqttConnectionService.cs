@@ -12,7 +12,7 @@ namespace MassTestTool.Services;
 /// Manages MQTT connection to the broker. Publishes and subscribes to MASS topics.
 /// Follows the Voltaris MqttMassTransport pattern for MQTTnet 4.x.
 /// </summary>
-public sealed class MqttConnectionService : IAsyncDisposable
+public sealed class MqttConnectionService : IMqttTestTransport, IAsyncDisposable
 {
     private readonly string _host;
     private readonly int _port;
