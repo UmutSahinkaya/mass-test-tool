@@ -1,10 +1,25 @@
 using MassTestTool.Components;
+using MassTestTool.Hubs;
+using MassTestTool.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+// MASS Test Tool services
+builder.Services.AddSingleton<MqttLogService>();
+builder.Services.AddSingleton(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+    return new MqttConnectionService(
+        config["Mqtt:Host"] ?? "localhost",
+        int.Parse(config["Mqtt:Port"] ?? "1883"),
+        config["Mqtt:ClientId"] ?? "mass-test-tool",
+        config["Mqtt:Prefix"] ?? "mass");
+});
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -23,5 +38,7 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+app.MapHub<TestHub>("/testhub");
 
 app.Run();
