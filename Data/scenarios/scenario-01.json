@@ -1,0 +1,49 @@
+{
+  "id": "scenario-01",
+  "name": "Cihaz Tanıma ve Kayıt (identification)",
+  "description": "Modem açılır, identification gönderir, Head-End kaydeder",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "wait_for_message",
+      "description": "Modem identification gönderir",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "identification",
+        "validate": "$.response.registered == false"
+      }
+    },
+    {
+      "order": 2,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_FLAG}{DEVICE_SERIAL}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{REF_1}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 3,
+      "type": "wait",
+      "description": "1 saniye bekle",
+      "durationMs": 1000
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    },
+    {
+      "order": 5,
+      "type": "manual",
+      "description": "Fiziksel cihazı kontrol et",
+      "prompt": "Cihazın LED'i yeşil yanıyor mu?"
+    }
+  ]
+}
