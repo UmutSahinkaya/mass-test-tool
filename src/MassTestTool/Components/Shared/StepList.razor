@@ -10,11 +10,16 @@
     {
         @foreach (var step in Steps)
         {
-            <div class="step-row @(step.Status == "running" ? "step-active" : "")">
+            <div class="step-row @CssClassFor(step.Status)">
                 <span class="step-icon">@IconFor(step.Status)</span>
                 <span class="step-order">@step.Order.</span>
                 <span class="step-desc">@step.Description</span>
             </div>
+            @if (!string.IsNullOrEmpty(step.Error))
+            {
+                <!-- Show error message below the step row in small red text -->
+                <div class="step-error-msg">@step.Error</div>
+            }
         }
     }
 </div>
@@ -23,11 +28,24 @@
     [Parameter]
     public List<StepDisplay> Steps { get; set; } = new();
 
+    /// <summary>Maps step status to the corresponding CSS class.</summary>
+    private static string CssClassFor(string status) => status switch
+    {
+        "passed"  => "step-passed",
+        "failed"  => "step-failed",
+        "running" => "step-running",
+        "pending" => "step-pending",
+        "manual"  => "step-manual",
+        _         => "step-pending"
+    };
+
+    /// <summary>Returns an emoji icon for the given step status.</summary>
     private static string IconFor(string status) => status switch
     {
-        "passed" => "✅",
-        "failed" => "❌",
+        "passed"  => "✅",
+        "failed"  => "❌",
         "running" => "⏳",
-        _ => "⬜"
+        "manual"  => "🔧",
+        _         => "⬜"
     };
 }

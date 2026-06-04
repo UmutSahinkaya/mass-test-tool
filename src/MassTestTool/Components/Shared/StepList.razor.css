@@ -1,0 +1,58 @@
+/* Step status color system — TT-3 Task 1 */
+
+/* Base step row — flex layout for icon + order + description */
+.step-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+/* passed — green */
+.step-passed {
+    color: #198754;
+    background-color: rgba(25, 135, 84, 0.08);
+}
+
+/* failed — red */
+.step-failed {
+    color: #dc3545;
+    background-color: rgba(220, 53, 69, 0.08);
+}
+
+/* running — blue with pulse animation */
+.step-running {
+    color: #0d6efd;
+    background-color: rgba(13, 110, 253, 0.08);
+    animation: step-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes step-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.55; }
+}
+
+/* pending — grey */
+.step-pending {
+    color: #6c757d;
+    background-color: transparent;
+}
+
+/* manual — orange */
+.step-manual {
+    color: #fd7e14;
+    background-color: rgba(253, 126, 20, 0.08);
+}
+
+/* Error message shown below a failed step */
+.step-error-msg {
+    font-size: 0.78rem;
+    color: #dc3545;
+    padding: 0.1rem 0.5rem 0.25rem 1.8rem;
+    font-style: italic;
+    word-break: break-word;
+}
