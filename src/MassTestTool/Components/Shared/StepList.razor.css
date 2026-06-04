@@ -1,12 +1,14 @@
 /* Step status color system — TT-3 Task 1 */
 
 /* Base step row — flex layout for icon + order + description */
+/* border-bottom: none — background-tinted status rows replace the global border separator */
 .step-row {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
+    border-bottom: none;
     margin-bottom: 0.2rem;
     font-size: 0.9rem;
     transition: background-color 0.2s ease;

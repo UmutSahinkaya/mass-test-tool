@@ -58,7 +58,6 @@
 }
 
 .step-row { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(15, 52, 96, 0.3); }
-.step-row.step-active { background: rgba(59, 130, 246, 0.15); border-radius: 4px; padding: 0.4rem 0.4rem; }
 .step-icon { width: 20px; text-align: center; }
 .step-desc { flex: 1; }
 
