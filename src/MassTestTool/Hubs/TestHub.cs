@@ -1,14 +1,29 @@
 using System.Threading.Tasks;
+using MassTestTool.Services;
 using Microsoft.AspNetCore.SignalR;
 
 namespace MassTestTool.Hubs;
 
 /// <summary>
 /// SignalR hub for pushing real-time test events to the Blazor UI.
-/// Methods are called by services, received by UI components.
+/// Also receives manual step confirmations from the UI.
 /// </summary>
 public sealed class TestHub : Hub
 {
-    // No server-side methods needed — this is a push-only hub.
-    // Services use IHubContext<TestHub> to send to clients.
+    private readonly TestRunnerService _runner;
+
+    public TestHub(TestRunnerService runner)
+    {
+        _runner = runner;
+    }
+
+    /// <summary>
+    /// Called by the UI to confirm or reject a manual step.
+    /// Resolves the waiting TCS in TestRunnerService and broadcasts the result to all clients.
+    /// </summary>
+    public async Task ConfirmManualStep(int order, bool passed)
+    {
+        _runner.ResolveManualStep(order, passed);
+        await Clients.All.SendAsync("ManualStepResolved", order, passed);
+    }
 }

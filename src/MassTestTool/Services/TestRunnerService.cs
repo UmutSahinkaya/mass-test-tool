@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Threading;
@@ -22,10 +23,23 @@ public sealed class TestRunnerService
     private readonly IMqttTestTransport _mqtt;
     private readonly MqttLogService? _log;
 
+    /// <summary>Pending manual step TCS keyed by step order. Set by ResolveManualStep when hub confirmation arrives.</summary>
+    private readonly ConcurrentDictionary<int, TaskCompletionSource<bool>> _pendingManualSteps = new();
+
     public TestRunnerService(IMqttTestTransport mqtt, MqttLogService? log = null)
     {
         _mqtt = mqtt;
         _log = log;
+    }
+
+    /// <summary>
+    /// Called by TestHub when the UI sends ConfirmManualStep.
+    /// Sets the TCS for the waiting manual step so RunAsync can proceed.
+    /// </summary>
+    public void ResolveManualStep(int order, bool passed)
+    {
+        if (_pendingManualSteps.TryRemove(order, out var tcs))
+            tcs.TrySetResult(passed);
     }
 
     public async Task<List<StepResult>> RunAsync(
@@ -65,7 +79,7 @@ public sealed class TestRunnerService
                         ExecuteAssert(step, result, lastMessagePayload);
                         break;
                     case "manual":
-                        await ExecuteManual(step, result, ct);
+                        await ExecuteManual(step, result, options.HubContext, ct);
                         break;
                 }
 
@@ -177,10 +191,37 @@ public sealed class TestRunnerService
             throw new InvalidOperationException($"Step {step.Order}: validation failed ({step.Validate})");
     }
 
-    private static Task ExecuteManual(ScenarioStep step, StepResult result, CancellationToken ct)
+    private async Task ExecuteManual(ScenarioStep step, StepResult result, IHubContext<TestHub>? hub, CancellationToken ct)
     {
-        result.Status = "pending";
-        return Task.CompletedTask;
+        // No hub present (e.g. unit tests): preserve legacy "pending" behaviour.
+        if (hub is null)
+        {
+            result.Status = "pending";
+            return;
+        }
+
+        // Hub available: wait up to 5 minutes for UI confirmation.
+        var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingManualSteps[step.Order] = tcs;
+
+        try
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            cts.CancelAfter(TimeSpan.FromMinutes(5));
+            cts.Token.Register(() => tcs.TrySetCanceled());
+
+            bool passed = await tcs.Task;
+            result.Status = passed ? "passed" : "failed";
+        }
+        catch (OperationCanceledException)
+        {
+            // Timeout or external cancellation — fall back to pending.
+            result.Status = "pending";
+        }
+        finally
+        {
+            _pendingManualSteps.TryRemove(step.Order, out _);
+        }
     }
 
     private static async Task BroadcastStepStarted(IHubContext<TestHub>? hub, ScenarioStep step, StepResult result)

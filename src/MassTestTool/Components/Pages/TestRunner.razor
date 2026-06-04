@@ -37,7 +37,17 @@
 </div>
 
 <div class="main-content">
-    <StepList Steps="steps" />
+    <div class="step-list-wrapper">
+        <StepList Steps="steps" />
+        @foreach (var step in steps.Where(s => s.Status is "manual" or "pending"))
+        {
+            <div class="manual-confirm-row">
+                <span class="manual-confirm-label">Step @step.Order: @step.Description</span>
+                <button class="btn-confirm" @onclick="() => ConfirmStep(step.Order, true)">✓ Onayla</button>
+                <button class="btn-reject"  @onclick="() => ConfirmStep(step.Order, false)">✗ Reddet</button>
+            </div>
+        }
+    </div>
     <MqttFeed Messages="mqttMessages" />
     <LogPanel LogEntries="logEntries" />
 </div>
@@ -99,6 +109,15 @@
             InvokeAsync(StateHasChanged);
         });
 
+        // Fired after ConfirmManualStep resolves — update UI immediately.
+        hubConnection.On<int, bool>("ManualStepResolved", (order, passed) =>
+        {
+            var existing = steps.FirstOrDefault(s => s.Order == order);
+            if (existing is not null)
+                existing.Status = passed ? "passed" : "failed";
+            InvokeAsync(StateHasChanged);
+        });
+
         await hubConnection.StartAsync();
     }
 
@@ -127,6 +146,13 @@
             isRunning = false;
             StateHasChanged();
         }
+    }
+
+    /// <summary>Sends manual step confirmation to the server hub.</summary>
+    private async Task ConfirmStep(int order, bool passed)
+    {
+        if (hubConnection is null) return;
+        await hubConnection.SendAsync("ConfirmManualStep", order, passed);
     }
 
     public class StepProgress
