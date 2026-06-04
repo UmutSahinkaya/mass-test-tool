@@ -36,10 +36,14 @@ public sealed class TestRunnerService
     /// Called by TestHub when the UI sends ConfirmManualStep.
     /// Sets the TCS for the waiting manual step so RunAsync can proceed.
     /// </summary>
-    public void ResolveManualStep(int order, bool passed)
+    public bool ResolveManualStep(int order, bool passed)
     {
         if (_pendingManualSteps.TryRemove(order, out var tcs))
+        {
             tcs.TrySetResult(passed);
+            return true;
+        }
+        return false;
     }
 
     public async Task<List<StepResult>> RunAsync(
@@ -204,11 +208,12 @@ public sealed class TestRunnerService
         var tcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _pendingManualSteps[step.Order] = tcs;
 
+        IDisposable? ctRegistration = null;
         try
         {
             using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             cts.CancelAfter(TimeSpan.FromMinutes(5));
-            cts.Token.Register(() => tcs.TrySetCanceled());
+            ctRegistration = cts.Token.Register(() => tcs.TrySetCanceled());
 
             bool passed = await tcs.Task;
             result.Status = passed ? "passed" : "failed";
@@ -220,6 +225,7 @@ public sealed class TestRunnerService
         }
         finally
         {
+            ctRegistration?.Dispose();
             _pendingManualSteps.TryRemove(step.Order, out _);
         }
     }

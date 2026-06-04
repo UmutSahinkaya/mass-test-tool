@@ -23,7 +23,8 @@ public sealed class TestHub : Hub
     /// </summary>
     public async Task ConfirmManualStep(int order, bool passed)
     {
-        _runner.ResolveManualStep(order, passed);
-        await Clients.All.SendAsync("ManualStepResolved", order, passed);
+        // Only broadcast if the TCS was still present — prevents stale UI update after timeout.
+        if (_runner.ResolveManualStep(order, passed))
+            await Clients.All.SendAsync("ManualStepResolved", order, passed);
     }
 }

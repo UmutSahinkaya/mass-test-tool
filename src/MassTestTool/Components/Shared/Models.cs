@@ -17,4 +17,6 @@ public sealed class StepDisplay
     public string Description { get; set; } = "";
     public string Status { get; set; } = "pending";
     public string? Error { get; set; }
+    /// <summary>Step type as defined in the scenario (e.g. "manual", "publish", "wait_for_message").</summary>
+    public string Type { get; set; } = "";
 }

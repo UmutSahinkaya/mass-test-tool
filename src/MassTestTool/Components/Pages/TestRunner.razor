@@ -39,7 +39,7 @@
 <div class="main-content">
     <div class="step-list-wrapper">
         <StepList Steps="steps" />
-        @foreach (var step in steps.Where(s => s.Status is "manual" or "pending"))
+        @foreach (var step in steps.Where(s => s.Type == "manual" && s.Status is "manual" or "pending"))
         {
             <div class="manual-confirm-row">
                 <span class="manual-confirm-label">Step @step.Order: @step.Description</span>
@@ -134,7 +134,8 @@
             {
                 Order = s.Order,
                 Description = s.Description,
-                Status = "pending"
+                Status = "pending",
+                Type = s.Type ?? ""
             }).ToList();
             StateHasChanged();
 
