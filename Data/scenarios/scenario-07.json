@@ -1,0 +1,56 @@
+{
+  "id": "scenario-07",
+  "name": "Takvim Ekle (schedule add)",
+  "description": "Periyodik okuma takvimi ekle",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Takvim ekle",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "schedule",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "add",
+        "schedule": {
+          "type": "periodic",
+          "interval": "daily",
+          "time": "00:00",
+          "obis": ["1.8.0", "1.8.1", "1.8.2", "2.8.0", "2.8.1", "2.8.2"]
+        }
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Schedule yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "schedule",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

@@ -23,7 +23,7 @@
       "payload": {
         "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
         "function": "ack",
-        "referenceId": "{REF_1}"
+        "referenceId": "{LAST_REF}"
       },
       "waitAfterMs": 500
     },

@@ -1,0 +1,55 @@
+{
+  "id": "scenario-03",
+  "name": "Kısa Readout Yönerge Ekle (directive add shortReadout)",
+  "description": "Kısa periyotlu okuma yönergesi ekle ve yanıtı doğrula",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "ShortReadout yönergesi ekle",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "directive",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "add",
+        "directive": {
+          "type": "shortReadout",
+          "period": 15,
+          "obis": ["1.8.0", "1.8.1", "1.8.2", "2.8.0", "2.8.1", "2.8.2"]
+        }
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Directive yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "directive",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

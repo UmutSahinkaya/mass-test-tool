@@ -1,0 +1,49 @@
+{
+  "id": "scenario-14",
+  "name": "Sayaç Tekrar Tara (rescanMeters)",
+  "description": "Cihaza bağlı sayaçları tekrar tara",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Sayaç tarama iste",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "rescanMeters",
+        "referenceId": "{TIMESTAMP}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "RescanMeters yanıtı bekle",
+      "timeoutSeconds": 60,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "rescanMeters",
+        "validate": "$.response.meters"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

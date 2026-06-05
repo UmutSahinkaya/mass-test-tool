@@ -1,0 +1,84 @@
+{
+  "id": "scenario-17",
+  "name": "Hard Reset (reset hardReset)",
+  "description": "Cihaza hard reset at, yeniden başlatma ve identification sürecini doğrula",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Hard reset iste",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "reset",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "hardReset"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Reset yanıtı bekle",
+      "timeoutSeconds": 10,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "reset"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "wait",
+      "description": "30 saniye bekle (cihaz yeniden başlatılıyor)",
+      "durationMs": 30000
+    },
+    {
+      "order": 5,
+      "type": "wait_for_message",
+      "description": "Cihaz identification göndersin",
+      "timeoutSeconds": 120,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "identification",
+        "validate": "$.response.registered == false"
+      }
+    },
+    {
+      "order": 6,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 7,
+      "type": "wait",
+      "description": "1 saniye bekle",
+      "durationMs": 1000
+    },
+    {
+      "order": 8,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

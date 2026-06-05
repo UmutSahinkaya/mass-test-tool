@@ -1,0 +1,53 @@
+{
+  "id": "scenario-15",
+  "name": "MQTT-TCP Geçiş (transport switch)",
+  "description": "Cihazın transport protokolünü MQTT'den TCP'ye değiştir",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Transport switch iste",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "transport",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "switch",
+        "protocol": "tcp",
+        "host": "192.168.1.100",
+        "port": 5000
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Transport yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "transport",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

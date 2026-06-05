@@ -1,0 +1,42 @@
+{
+  "id": "scenario-02",
+  "name": "Nabız/Heartbeat (heartbeat)",
+  "description": "Cihaz heartbeat gönderir, Head-End ACK ile yanıtlar",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "wait_for_message",
+      "description": "Heartbeat mesajı bekle",
+      "timeoutSeconds": 60,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "heartbeat"
+      }
+    },
+    {
+      "order": 2,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 3,
+      "type": "wait",
+      "description": "1 saniye bekle",
+      "durationMs": 1000
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

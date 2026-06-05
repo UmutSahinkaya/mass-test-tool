@@ -7,9 +7,10 @@ C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\MassTestTool.deps.json
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\MassTestTool.runtimeconfig.json
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\MassTestTool.dll
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\MassTestTool.pdb
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
+C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
 C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\MQTTnet.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Voltaris.Protocol.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Voltaris.Protocol.pdb
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\EmbeddedAttribute.cs
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\ValidatableTypeAttribute.cs
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\MassTestTool.csproj.AssemblyReference.cache
@@ -25,9 +26,11 @@ C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\rjsmcshtml.dswa.cache.
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\Components\Layout\ReconnectModal.razor.rz.scp.css
+C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\Components\Shared\StepList.razor.rz.scp.css
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\bundle\MassTestTool.styles.css
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\scopedcss\projectbundle\MassTestTool.bundle.scp.css
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\odssohbtwa-{0}-khy4lop6wu-khy4lop6wu.gz
+C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\il0czcooi6-{0}-nfzi1x3p1b-nfzi1x3p1b.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\b27orq2p5e-{0}-bqjiyaj88i-bqjiyaj88i.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\h6gr3jctqu-{0}-c2jlpeoesf-c2jlpeoesf.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\c69cgu3p93-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -75,8 +78,8 @@ C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\6v2mochqqg-
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\z6pkvpxd3x-{0}-abdmv1u4y3-abdmv1u4y3.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\6gvgmnkk5g-{0}-b9228eflpl-b9228eflpl.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\wyb5xk4sl1-{0}-2tj1sjhksk-2tj1sjhksk.gz
-C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\7ldoxv5zrv-{0}-xzwn0x2gb6-xzwn0x2gb6.gz
-C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\fbybrlvrqk-{0}-xzwn0x2gb6-xzwn0x2gb6.gz
+C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\7ldoxv5zrv-{0}-i6q6o5eptc-i6q6o5eptc.gz
+C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\fbybrlvrqk-{0}-i6q6o5eptc-i6q6o5eptc.gz
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\staticwebassets.build.json
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\staticwebassets.development.json
@@ -88,7 +91,3 @@ C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\refint\MassTestTool.dl
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\MassTestTool.pdb
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\MassTestTool.genruntimeconfig.cache
 C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\ref\MassTestTool.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.Http.Connections.Client.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\bin\Debug\net10.0\Microsoft.AspNetCore.SignalR.Client.Core.dll
-C:\UMUT\mass-test-tool\src\MassTestTool\obj\Debug\net10.0\compressed\il0czcooi6-{0}-vs6ird0f6b-vs6ird0f6b.gz

@@ -1,0 +1,51 @@
+{
+  "id": "scenario-06",
+  "name": "Yönerge Çalıştır (directive execute)",
+  "description": "Belirli bir yönergeyi çalıştır",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Yönergeyi çalıştır",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "directive",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "execute",
+        "directiveId": "1"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Execute yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "directive",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

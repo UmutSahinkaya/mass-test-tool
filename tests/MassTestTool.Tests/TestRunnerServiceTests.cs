@@ -152,4 +152,45 @@ public class TestRunnerServiceTests
         var results = await service.RunAsync(scenario, "MKL", "MODEM00000001");
         results[0].Status.Should().Be("pending");
     }
+
+    [Fact]
+    public async Task Wait_for_message_extracts_device_referenceId()
+    {
+        var transport = new FakeMqttTransport();
+        var service = new TestRunnerService(transport);
+        var scenario = new Scenario
+        {
+            Id = "test-08",
+            Steps = new()
+            {
+                new ScenarioStep
+                {
+                    Order = 1,
+                    Type = "wait_for_message",
+                    Description = "Wait for heartbeat",
+                    TimeoutSeconds = 5,
+                    Expect = new StepExpect { Function = "heartbeat" }
+                },
+                new ScenarioStep
+                {
+                    Order = 2,
+                    Type = "publish",
+                    Topic = "mass/request/{DEVICE_TOPIC}",
+                    Description = "ACK with device ref",
+                    // Uses {REF_1} which would fail if referenceId wasn't extracted
+                }
+            }
+        };
+
+        var runTask = service.RunAsync(scenario, "MKL", "MODEM00000001");
+        await Task.Delay(50);
+
+        // Simulate heartbeat with a referenceId
+        await transport.SimulateIncomingAsync("mass/response",
+            """{"device":{"flag":"MKL","serialNumber":"MODEM00000001"},"function":"heartbeat","referenceId":"dev-ref-123"}""");
+
+        var results = await runTask;
+        results[0].Status.Should().Be("passed"); // wait_for_message should succeed
+        results[1].Status.Should().Be("passed"); // publish with ACK should succeed (no {REF_1} error)
+    }
 }

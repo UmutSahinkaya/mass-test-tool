@@ -1,0 +1,51 @@
+{
+  "id": "scenario-19",
+  "name": "Özel Script (script execute)",
+  "description": "Cihazda özel bir script çalıştır",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Script çalıştır",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "script",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "execute",
+        "scriptName": "test_script",
+        "parameters": {}
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Script yanıtı bekle",
+      "timeoutSeconds": 60,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "script"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

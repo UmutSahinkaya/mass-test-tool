@@ -1,0 +1,50 @@
+{
+  "id": "scenario-09",
+  "name": "Takvim Listele (schedule list)",
+  "description": "Tüm takvimleri listele",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Takvim listesi iste",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "schedule",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "list"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Schedule listesi yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "schedule",
+        "validate": "$.response.schedules"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

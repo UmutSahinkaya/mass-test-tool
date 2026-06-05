@@ -72,6 +72,21 @@ public sealed class TestRunnerService
                     case "wait_for_message":
                         await ExecuteWaitForMessage(step, result, variables, ct);
                         lastMessagePayload = result.ReceivedPayload;
+                        // Extract device's referenceId from received message for {REF_N} variable resolution
+                        if (result.ReceivedPayload is { } payload)
+                        {
+                            try
+                            {
+                                using var doc = JsonDocument.Parse(payload);
+                                if (doc.RootElement.TryGetProperty("referenceId", out var refEl))
+                                {
+                                    var deviceRefId = refEl.GetString();
+                                    if (!string.IsNullOrEmpty(deviceRefId))
+                                        variables.SetReference(step.Order, deviceRefId);
+                                }
+                            }
+                            catch { /* non-fatal: message may not have referenceId */ }
+                        }
                         break;
                     case "publish":
                         lastMessagePayload = await ExecutePublish(step, variables, ct);

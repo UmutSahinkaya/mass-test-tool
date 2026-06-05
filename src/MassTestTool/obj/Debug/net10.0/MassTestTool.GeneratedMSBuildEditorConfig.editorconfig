@@ -54,10 +54,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcTXF0dEZlZWQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/UMUT/mass-test-tool/src/MassTestTool/Components/Shared/StepList.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcU3RlcExpc3QucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/UMUT/mass-test-tool/src/MassTestTool/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -73,3 +69,7 @@ build_metadata.AdditionalFiles.CssScope = b-46xvrh344p
 [C:/UMUT/mass-test-tool/src/MassTestTool/Components/Layout/ReconnectModal.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcUmVjb25uZWN0TW9kYWwucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-w2nmx8tth1
+
+[C:/UMUT/mass-test-tool/src/MassTestTool/Components/Shared/StepList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xTaGFyZWRcU3RlcExpc3QucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-ac8sex4b6b

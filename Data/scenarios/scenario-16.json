@@ -1,0 +1,92 @@
+{
+  "id": "scenario-16",
+  "name": "Röle Kontrol (relay open + close)",
+  "description": "Röleyi aç ve 2 saniye sonra kapat — iki fazlı kontrol testi",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Röle aç",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "relay",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "open"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Relay open yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "relay",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder (open)",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "wait",
+      "description": "2 saniye bekle",
+      "durationMs": 2000
+    },
+    {
+      "order": 5,
+      "type": "publish",
+      "description": "Röle kapat",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "relay",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "close"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 6,
+      "type": "wait_for_message",
+      "description": "Relay close yanıtı bekle",
+      "timeoutSeconds": 30,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "relay",
+        "validate": "$.response.success == true"
+      }
+    },
+    {
+      "order": 7,
+      "type": "publish",
+      "description": "ACK gönder (close)",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 8,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

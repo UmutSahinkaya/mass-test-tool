@@ -1,0 +1,52 @@
+{
+  "id": "scenario-13",
+  "name": "Log (log get)",
+  "description": "Cihazdan sistem loglarını al",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "publish",
+      "description": "Log iste",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "log",
+        "referenceId": "{TIMESTAMP}",
+        "requestMethod": "get",
+        "logType": "system",
+        "count": 100
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 2,
+      "type": "wait_for_message",
+      "description": "Log yanıtı bekle",
+      "timeoutSeconds": 60,
+      "expect": {
+        "topicPattern": "mass/response",
+        "function": "log",
+        "validate": "$.response.logs"
+      }
+    },
+    {
+      "order": 3,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    }
+  ]
+}

@@ -1163,8 +1163,7 @@
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
           "MQTTnet": "4.0.0",
-          "Microsoft.AspNetCore.SignalR.Client": "10.0.8",
-          "Voltaris.Protocol": "1.0.0"
+          "Microsoft.AspNetCore.SignalR.Client": "10.0.8"
         },
         "compile": {
           "bin/placeholder/MassTestTool.dll": {}
@@ -1175,16 +1174,6 @@
         "frameworkReferences": [
           "Microsoft.AspNetCore.App"
         ]
-      },
-      "Voltaris.Protocol/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v8.0",
-        "compile": {
-          "bin/placeholder/Voltaris.Protocol.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Voltaris.Protocol.dll": {}
-        }
       }
     }
   },
@@ -2784,11 +2773,6 @@
       "type": "project",
       "path": "../../src/MassTestTool/MassTestTool.csproj",
       "msbuildProject": "../../src/MassTestTool/MassTestTool.csproj"
-    },
-    "Voltaris.Protocol/1.0.0": {
-      "type": "project",
-      "path": "../../../Voltaris/src/Voltaris.Protocol/Voltaris.Protocol.csproj",
-      "msbuildProject": "../../../Voltaris/src/Voltaris.Protocol/Voltaris.Protocol.csproj"
     }
   },
   "projectFileDependencyGroups": {

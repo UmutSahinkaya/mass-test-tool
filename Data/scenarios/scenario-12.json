@@ -1,0 +1,48 @@
+{
+  "id": "scenario-12",
+  "name": "Alarm (alarm)",
+  "description": "Cihaz alarm gönderir, Head-End ACK ile yanıtlar ve manuel kontrol yapılır",
+  "requiresDevice": true,
+  "steps": [
+    {
+      "order": 1,
+      "type": "wait_for_message",
+      "description": "Alarm mesajı bekle",
+      "timeoutSeconds": 120,
+      "expect": {
+        "topicPattern": "mass/alarm",
+        "function": "alarm"
+      }
+    },
+    {
+      "order": 2,
+      "type": "publish",
+      "description": "ACK gönder",
+      "topic": "mass/request/{DEVICE_TOPIC}",
+      "payload": {
+        "device": { "flag": "{DEVICE_FLAG}", "serialNumber": "{DEVICE_SERIAL}" },
+        "function": "ack",
+        "referenceId": "{LAST_REF}"
+      },
+      "waitAfterMs": 500
+    },
+    {
+      "order": 3,
+      "type": "wait",
+      "description": "1 saniye bekle",
+      "durationMs": 1000
+    },
+    {
+      "order": 4,
+      "type": "assert",
+      "description": "ACK doğrulama",
+      "validate": "$.function == \"ack\""
+    },
+    {
+      "order": 5,
+      "type": "manual",
+      "description": "Alarm durumunu kontrol et",
+      "prompt": "Alarm bildirimi işlendi mi? Cihaz durumu normal mi?"
+    }
+  ]
+}

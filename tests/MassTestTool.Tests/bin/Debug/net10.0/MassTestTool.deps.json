@@ -9,8 +9,7 @@
       "MassTestTool/1.0.0": {
         "dependencies": {
           "MQTTnet": "4.3.7.1207",
-          "Microsoft.AspNetCore.SignalR.Client": "10.0.8",
-          "Voltaris.Protocol": "1.0.0"
+          "Microsoft.AspNetCore.SignalR.Client": "10.0.8"
         },
         "runtime": {
           "MassTestTool.dll": {}
@@ -51,14 +50,6 @@
             "fileVersion": "4.3.7.1207"
           }
         }
-      },
-      "Voltaris.Protocol/1.0.0": {
-        "runtime": {
-          "Voltaris.Protocol.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
-          }
-        }
       }
     }
   },
@@ -95,11 +86,6 @@
       "sha512": "sha512-ah7aHXoedWp5m5a4zy2u4phOEVj0QFYzOb5tFKQeV8RRBrxp+1QREF4ymZuG8D+hzB2dhtrrG81WxTFv0PzOeQ==",
       "path": "mqttnet/4.3.7.1207",
       "hashPath": "mqttnet.4.3.7.1207.nupkg.sha512"
-    },
-    "Voltaris.Protocol/1.0.0": {
-      "type": "project",
-      "serviceable": false,
-      "sha512": ""
     }
   }
 }
